@@ -50,6 +50,17 @@ services:
         INSTALL_DEV: ${INSTALL_DEV-false}
     platform: linux/amd64 # Patch for M1 Mac
 
+  frontend:
+    image: '${DOCKER_IMAGE_FRONTEND?Variable not set}:${TAG-latest}'
+    restart: always
+    depends_on:
+      - backend
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=${VITE_API_URL-http://localhost:8000}
+        - NODE_ENV=production
+
 volumes:
   app-db-data:
   qdrant-data:

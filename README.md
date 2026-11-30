@@ -9,7 +9,7 @@ interrogation en langage naturel, surlignage de la zone pertinente et réponse r
 - **Base vectorielle** : Qdrant (multi-vecteurs, MaxSim)
 - **Métadonnées** : Postgres
 - **Embeddings** : ColQwen2 (`colpali-engine`) sur worker GPU serverless
-- **Frontend** : Next.js + TypeScript + Tailwind + shadcn/ui (à venir)
+- **Frontend** : React + Vite + TypeScript
 
 ## Lancer en local
 
@@ -17,6 +17,7 @@ interrogation en langage naturel, surlignage de la zone pertinente et réponse r
 docker compose up -d
 ```
 
+- Frontend : http://localhost:5173
 - API : http://localhost:8000 (docs : http://localhost:8000/docs)
 - Qdrant : http://localhost:6333
 - Adminer : http://localhost:8080
