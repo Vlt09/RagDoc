@@ -11,7 +11,11 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
       - POSTGRES_USER=${POSTGRES_USER?Variable not set}
       - POSTGRES_DB=${POSTGRES_DB?Variable not set}
-
+  qdrant:
+    image: qdrant/qdrant:v1.15.0
+    restart: always
+    volumes:
+      - qdrant-data:/qdrant/storage
   adminer:
     image: adminer
     restart: always
@@ -20,6 +24,7 @@ services:
       - default
     depends_on:
       - db
+      - qdrant
     environment:
       - ADMINER_DESIGN=pepa-linha-dark
     labels:
@@ -63,6 +68,7 @@ services:
       - POSTGRES_USER=${POSTGRES_USER?Variable not set}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
       - SENTRY_DSN=${SENTRY_DSN}
+      - QDRANT_URL=http://qdrant:6333
 
     build:
       context: ./backend
@@ -124,6 +130,7 @@ services:
       - traefik.http.routers.${STACK_NAME?Variable not set}-frontend-http.middlewares=https-redirect,${STACK_NAME?Variable not set}-www-redirect
 volumes:
   app-db-data:
+  qdrant-data:
 
 networks:
   traefik-public:
