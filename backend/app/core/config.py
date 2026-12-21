@@ -23,7 +23,9 @@ def parse_cors(v: Any) -> list[str] | str:
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", env_ignore_empty=True, extra="ignore"
+        env_file=".env", 
+        env_ignore_empty=True, 
+        extra="ignore"
     )
     API_V1_STR: str = "/api/v1"
     DOMAIN: str = "localhost"
@@ -33,12 +35,12 @@ class Settings(BaseSettings):
         list[AnyUrl] | str, BeforeValidator(parse_cors)
     ] = []
 
-    PROJECT_NAME: str
-    POSTGRES_SERVER: str
+    PROJECT_NAME: str = "RagDoc"
+    POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432
-    POSTGRES_USER: str
-    POSTGRES_PASSWORD: str
-    POSTGRES_DB: str = ""
+    POSTGRES_USER: str = "user"
+    POSTGRES_PASSWORD: str = "1234"
+    POSTGRES_DB: str = "app"
 
     @computed_field  # type: ignore[misc]
     @property

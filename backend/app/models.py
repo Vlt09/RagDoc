@@ -1,5 +1,5 @@
 from sqlmodel import Field, Relationship, SQLModel
-from datetime import datetime
+from datetime import date as date_type
 from enum import Enum
 
 
@@ -15,22 +15,22 @@ class Message(SQLModel):
     message: str
 
 
-class Collection(SQLModel):
-    id: int
+class Collection(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True, nullable=False)
     name: str
-    created_at: datetime.date
+    created_at: date_type
 
-class Documents(SQLModel):
-    id: int
+class Documents(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True, nullable=False)
     collection_id: int | None = Field(default=None, foreign_key="collection.id", nullable=False)
     filename: str
     page_count: int
     status: Status
     error_msg: str
-    created_at: datetime.date
+    created_at: date_type
 
-class Pages(SQLModel):
-    id: int
+class Pages(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True, nullable=False)
     document_id: int | None = Field(default=None, foreign_key="documents.id", nullable=False)
     page_number: int
     image_url: str

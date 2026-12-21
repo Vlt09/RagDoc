@@ -3,11 +3,12 @@ FROM tiangolo/uvicorn-gunicorn-fastapi:python3.10
 WORKDIR /app/
 
 # Install Poetry
-RUN curl -sSL https://install.python-poetry.org | POETRY_HOME=/opt/poetry python && \
+RUN curl -sSL https://install.python-poetry.org | POETRY_HOME=/opt/poetry POETRY_VERSION=1.8.3 python && \
     cd /usr/local/bin && \
     ln -s /opt/poetry/bin/poetry && \
-    poetry config virtualenvs.create false
-
+    poetry config virtualenvs.create false && \
+    poetry config installer.parallel false
+    
 # Copy poetry.lock* in case it doesn't exist in the repo
 COPY ./pyproject.toml ./poetry.lock* /app/
 
